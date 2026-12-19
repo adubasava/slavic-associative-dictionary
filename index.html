@@ -1,11 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Славянский ассоциативный словарь</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационная версия: ограниченный фрагмент Славянского ассоциативного словаря." data-content-label="SITE_DESCRIPTION">
+  <meta name="color-scheme" content="light">
+  <title data-label="SITE_TITLE">Славянский ассоциативный словарь — демонстрационная версия</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.js"></script>
 </head>
 <body>
-  <h1>Славянский ассоциативный словарь</h1>
-  <p>Подготовка тестовой версии.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="identity" href="#view=dictionary&lang=ru" id="brand-link" data-label="SITE_TITLE"></a>
+      <nav class="site-nav" data-aria-label="SITE_NAV_ARIA">
+        <button class="nav-link is-active" data-view="dictionary" type="button" data-label="NAV_DICTIONARY"></button>
+        <button class="nav-link" data-view="compare" type="button" data-label="NAV_COMPARE"></button>
+        <button class="nav-link" data-view="network" type="button" data-label="NAV_NETWORK"></button>
+        <button class="nav-link" data-view="about" type="button" data-label="NAV_ABOUT">О проекте</button>
+      </nav>
+    </div>
+  </header>
+  <p class="demo-banner" data-label="DEMO_BANNER">Демонстрационная версия: представлен ограниченный фрагмент словаря.</p>
+
+  <main class="main" id="main">
+    <section class="workspace" id="view-dictionary" data-section="dictionary" data-aria-label="VIEW_DICTIONARY_ARIA">
+      <div class="controls-card">
+        <div class="input-group select-group">
+          <label for="language" data-label="LANGUAGE"></label>
+          <select id="language">
+            <option value="ru" data-label="LANG_RU"></option>
+            <option value="be" data-label="LANG_BE"></option>
+            <option value="bg" data-label="LANG_BG"></option>
+            <option value="uk" data-label="LANG_UK"></option>
+          </select>
+        </div>
+        <div class="input-group stimulus-group">
+          <label for="dictionary-stimulus-select" data-label="STIMULUS_LIST"></label>
+          <select id="dictionary-stimulus-select" data-aria-label="STIMULUS_PICK_ARIA"><option value="" data-label="STIMULUS_PICK"></option></select>
+        </div>
+        <div class="input-group search-group">
+          <label for="term-search" data-label="WORD_SEARCH"></label>
+          <div class="search-shell">
+            <input id="term-search" type="search" autocomplete="off" spellcheck="false" data-placeholder="WORD_ENTER" aria-autocomplete="list" aria-controls="suggestions">
+            <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+          </div>
+        </div>
+        <button type="button" class="button-secondary dictionary-random" id="dictionary-random" data-label="RANDOM_WORD"></button>
+      </div>
+      <div class="article-card" id="dictionary-result" aria-live="polite"><div class="state-loading" data-label="LOAD_DICTIONARY"></div></div>
+    </section>
+
+    <section class="workspace" id="view-compare" data-section="compare" data-aria-label="VIEW_COMPARE_ARIA" hidden>
+      <div class="compare-toolbar">
+        <label for="compare-mode"><span data-label="COMPARE_MODE_LABEL">Режим</span>
+          <select id="compare-mode">
+            <option value="inter" data-label="COMPARE_MODE_INTER">Между языками</option>
+            <option value="intra" data-label="COMPARE_MODE_INTRA">Внутри языка</option>
+          </select>
+        </label>
+        <span class="compare-focus" id="compare-focus" aria-live="polite"></span>
+        <label id="compare-limit-control" for="compare-limit"><span data-label="COMPARE_SHOW_COUNT"></span>
+          <select id="compare-limit" data-aria-label="COMPARE_COUNT_ARIA">
+            <option value="5">5</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="all" data-label="COMPARE_ALL"></option>
+          </select>
+        </label>
+      </div>
+      <div class="intra-controls" id="intra-controls" hidden>
+        <label for="intra-language"><span data-label="LANGUAGE">Язык</span>
+          <select id="intra-language">
+            <option value="ru" data-label="LANG_RU"></option>
+            <option value="be" data-label="LANG_BE"></option>
+            <option value="bg" data-label="LANG_BG"></option>
+            <option value="uk" data-label="LANG_UK"></option>
+          </select>
+        </label>
+        <label for="intra-first"><span data-label="COMPARE_FIRST_STIMULUS">Первый стимул</span>
+          <select id="intra-first"></select>
+        </label>
+        <label for="intra-second"><span data-label="COMPARE_SECOND_STIMULUS">Второй стимул</span>
+          <select id="intra-second"></select>
+        </label>
+      </div>
+      <div class="intra-result" id="intra-result" aria-live="polite" hidden></div>
+      <div class="compare-grid" id="compare-grid" aria-live="polite"><div class="state-loading" data-label="LOAD_DATA"></div></div>
+    </section>
+
+    <section class="workspace" id="view-network" data-section="network" data-aria-label="VIEW_NETWORK_ARIA" hidden>
+      <div class="network-toolbar">
+        <label class="network-field network-lang-field" for="network-language-select"><span data-label="LANGUAGE"></span>
+          <select id="network-language-select">
+            <option value="ru" data-label="LANG_RU"></option>
+            <option value="be" data-label="LANG_BE"></option>
+            <option value="bg" data-label="LANG_BG"></option>
+            <option value="uk" data-label="LANG_UK"></option>
+          </select>
+        </label>
+        <label class="network-field network-focus-field" for="network-focus"><span data-label="WORD_SEARCH"></span>
+          <input id="network-focus" type="search" list="network-terms" autocomplete="off" spellcheck="false" data-placeholder="NETWORK_ENTER_WORD">
+          <datalist id="network-terms"></datalist>
+        </label>
+        <label class="network-field network-stimulus-field" for="network-stimulus-select"><span data-label="STIMULUS_LIST"></span>
+          <select id="network-stimulus-select" data-aria-label="STIMULUS_PICK_ARIA">
+            <option value="" data-label="STIMULUS_PICK"></option>
+          </select>
+        </label>
+        <button type="button" class="button-secondary network-random" id="network-random" data-label="RANDOM_WORD"></button>
+        <label class="network-field network-range-field" for="network-in-count"><span data-label="NETWORK_IN_COUNT"></span> <output id="network-in-value" for="network-in-count">12</output>
+          <input type="range" id="network-in-count" min="0" max="30" step="1" value="12">
+        </label>
+        <label class="network-field network-range-field" for="network-out-count"><span data-label="NETWORK_OUT_COUNT"></span> <output id="network-out-value" for="network-out-count">12</output>
+          <input type="range" id="network-out-count" min="0" max="30" step="1" value="12">
+        </label>
+        <div class="network-buttons">
+          <button type="button" class="button-secondary" id="network-back" disabled data-label="NETWORK_BACK"></button>
+          <button type="button" class="button-secondary" id="network-fit" data-label="NETWORK_FIT"></button>
+          <button type="button" class="button-secondary" id="download-svg" data-label="NETWORK_EXPORT_SVG"></button>
+        </div>
+      </div>
+      <div class="network-stage" id="network-stage">
+        <svg id="network-svg" role="img" data-aria-label="NETWORK_SVG_ARIA" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="network-zoom" data-aria-label="NETWORK_ZOOM_ARIA">
+          <button type="button" id="network-zoom-in" data-aria-label="NETWORK_ZOOM_IN_ARIA">+</button>
+          <button type="button" id="network-zoom-out" data-aria-label="NETWORK_ZOOM_OUT_ARIA">−</button>
+        </div>
+        <div class="network-legend" aria-hidden="true"><span class="legend-in"></span><span data-label="NETWORK_LEGEND_STIMULI"></span> <span class="legend-out"></span><span data-label="NETWORK_LEGEND_REACTIONS"></span></div>
+        <div id="network-tooltip" class="network-tooltip" role="status" hidden></div>
+      </div>
+      <div class="network-details" id="network-details"></div>
+    </section>
+
+    <section class="workspace" id="view-about" data-section="about" data-aria-label="VIEW_ABOUT_ARIA" hidden>
+      <div class="about-card" id="about-content" aria-live="polite"></div>
+    </section>
+  </main>
 </body>
 </html>
